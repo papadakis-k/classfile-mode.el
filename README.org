@@ -1,0 +1,15 @@
+* About this package
+
+This package is about opening the JVM class files and seeing their internals, including their dissasembled [[https://javaalmanac.io/bytecode/opcodes/][opcodes]]. This functionality is achieved with the standard /javap/ tool, which should part of your JDK installation. In order for this mode to work, /javap/ executable should be in your /PATH/.
+
+/classfile-mode/ should work both with standard class files, internal class files, and class files inside JAR archives (or other kind of archives), from within /archive-mode/. It supports basic font-locking and the imenu system to navigate the various sections of the class file.
+
+* Usage
+  
+Load with use-package:
+  
+#+begin_src emacs-lisp
+(use-package classfile-mode
+  :mode ("\\.\\(?:class\\|javap\\)\\'" . classfile-mode)
+  :commands classfile-mode)
+#+end_src
